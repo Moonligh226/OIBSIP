@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akira Toriyama (1955 – 2024) — Hommage</title>
+    <!-- Google Fonts: Libre Bodoni, Public Sans & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Bodoni:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Barre de progression de lecture -->
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+    <!-- Trame manga & grain papier en arrière-plan -->
+    <div class="manga-backdrop" aria-hidden="true">
+        <div class="screentone-layer"></div>
+        <div class="ink-glow glow-1"></div>
+        <div class="ink-glow glow-2"></div>
+    </div>
+
+    <!-- Navigation principale -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#top" class="brand-mark">
+                <span class="brand-kanji" aria-hidden="true">鳥山明</span>
+                <span class="brand-title">AKIRA TORIYAMA</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navigation principale">
+                <a href="#biography" data-i18n="nav_bio">Biographie</a>
+                <a href="#animation-impact" data-i18n="nav_impact">Animation</a>
+                <a href="#works" data-i18n="nav_works">Œuvres</a>
+                <a href="#timeline" data-i18n="nav_timeline">Parcours</a>
+                <a href="#tributes" data-i18n="nav_tributes">Remerciements</a>
+            </nav>
+
+            <div class="header-controls">
+                <!-- Contrôle rapide OST -->
+                <button id="headerAudioBtn" class="icon-ctrl-btn" type="button" aria-label="Lire ou mettre en pause la musique" title="OST Goku SSJ4 (Sad Version)">
+                    <svg class="icon-music" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                    <span class="ost-badge">OST</span>
+                </button>
+
+                <!-- Switch Langue FR / EN -->
+                <div class="lang-switch" role="group" aria-label="Choisir la langue">
+                    <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+
+                <!-- Switch Sombre / Clair -->
+                <button id="themeToggleBtn" class="icon-ctrl-btn" type="button" aria-label="Changer de thème" title="Mode sombre / clair">
+                    <svg class="icon-sun hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="page-container">
+        <!-- HERO MANGA : GRAND PORTRAIT + TITRE -->
+        <section class="hero-section">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <div class="hero-meta">
+                        <span class="meta-tag" data-i18n="hero_dates">5 AVRIL 1955 — 1 MARS 2024</span>
+                        <span class="meta-sep" aria-hidden="true">/</span>
+                        <span class="meta-location" data-i18n="hero_place">KIYOSU, AICHI</span>
+                    </div>
+
+                    <h1 class="hero-name">Akira<br>Toriyama</h1>
+                    <p class="hero-subtitle" data-i18n="hero_subtitle">
+                        L'architecte de nos enfances, le maître du mouvement.
+                    </p>
+                    <p class="hero-lead" data-i18n="hero_lead">
+                        Créateur de <em>Dragon Ball</em> et de <em>Dr. Slump</em>, il a transformé le manga et l'animation japonaise par la clarté de son trait, son humour et sa mise en scène cinématographique.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button type="button" class="btn-primary" id="heroPlayOstBtn">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            <span data-i18n="hero_cta_ost">Écouter l'hommage (SSJ4 Sad OST)</span>
+                        </button>
+                        <a href="#tributes" class="btn-secondary" data-i18n="hero_cta_tribute">Laisser un mot</a>
+                    </div>
+                </div>
+
+                <!-- Grand Portrait réaliste occupant toute la section Hero -->
+                <div class="hero-portrait-wrap" id="heroPortraitWrap">
+                    <figure class="hero-portrait-panel manga-panel" id="heroPortraitPanel">
+                        <div class="panel-corner-tag" aria-hidden="true">追悼 · 1955–2024</div>
+                        <div class="portrait-frame">
+                            <img src="assets/toriyama-portrait.jpg" alt="Photographie d'Akira Toriyama en 1982" class="hero-portrait-img" id="heroPortraitImg">
+                        </div>
+                        <figcaption class="portrait-caption">
+                            <span class="caption-title">AKIRA TORIYAMA · 1982</span>
+                            <span class="caption-sub" data-i18n="hero_caption">Hommage au fondateur de Bird Studio</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- Repères chiffrés -->
+            <div class="facts-strip manga-panel">
+                <div class="fact-item">
+                    <span class="fact-num">45+</span>
+                    <span class="fact-label" data-i18n="fact_years">Années de carrière</span>
+                </div>
+                <div class="fact-item">
+                    <span class="fact-num">260M+</span>
+                    <span class="fact-label" data-i18n="fact_copies">Tomes de Dragon Ball vendus</span>
+                </div>
+                <div class="fact-item">
+                    <span class="fact-num">1984</span>
+                    <span class="fact-label" data-i18n="fact_db">Début de Dragon Ball</span>
+                </div>
+                <div class="fact-item">
+                    <span class="fact-num">2013</span>
+                    <span class="fact-label" data-i18n="fact_angouleme">Prix spécial d'Angoulême</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 1 : BIOGRAPHIE & ATELIER -->
+        <section class="editorial-section reveal" id="biography">
+            <div class="section-grid">
+                <div class="section-aside">
+                    <span class="chapter-num">01 · BIOGRAPHIE</span>
+                    <h2 class="section-title" data-i18n="bio_title">Du dessin publicitaire à l'immortalité</h2>
+                    <figure class="studio-mini-panel manga-panel">
+                        <img src="assets/studio-desk.jpg" alt="Table à dessin de mangaka éclairée à la lampe chaude" class="studio-img">
+                        <figcaption data-i18n="studio_caption">À la table à dessin : plume G-pen, encre de Chine et nuits blanches.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="section-body">
+                    <p data-i18n="bio_p1">
+                        Né le 5 avril 1955 à Nagoya, Akira Toriyama débute dans une agence de publicité avant de démissionner à 23 ans par lassitude des horaires stricts. C'est pour payer ses cigarettes et son café qu'il envoie ses premières planches au magazine <em>Weekly Shōnen Jump</em>.
+                    </p>
+                    <p data-i18n="bio_p2">
+                        Sous l'impulsion de son éditeur Kazuhiko Torishima, il affine son trait et explose en 1980 avec <strong>Dr. Slump</strong>. Quatre ans plus tard, il lance <strong>Dragon Ball</strong> — une série qui allait devenir le phénomène culturel le plus influent de l'histoire du manga.
+                    </p>
+                    <p data-i18n="bio_p3">
+                        Loin du tumulte tokyoïte, il fonde <strong>Bird Studio</strong> dans sa région natale d'Aichi. Passionné de maquettes, de motos et de cinéma d'action, il insuffle à chaque planche une énergie brute, une économie de trait prodigieuse et une tendresse constante pour ses personnages.
+                    </p>
+                    <p data-i18n="bio_p4">
+                        Au fil des décennies suivantes, il continue de superviser de nouveaux films, de signer le design de jeux cultes et d'imaginer <em>Dragon Ball Daima</em>. Lors de sa disparition le 1er mars 2024, des auteurs majeurs comme Eiichiro Oda et Masashi Kishimoto saluent unanimement celui qui leur a ouvert la voie.
+                    </p>
+                    <div class="bio-craft-tags" aria-label="Savoir-faire">
+                        <span class="craft-tag" data-i18n="craft_1">Plume G-Pen & Encre Sumi</span>
+                        <span class="craft-tag" data-i18n="craft_2">Bird Studio · Kiyosu</span>
+                        <span class="craft-tag" data-i18n="craft_3">Design Mécanique</span>
+                        <span class="craft-tag" data-i18n="craft_4">Découpage Cinématographique</span>
+                    </div>
+                    <blockquote class="tribute-quote manga-panel">
+                        <p data-i18n="bio_quote">
+                            « Je dessine simplement ce que je trouve amusant. Si cela peut faire sourire ne serait-ce qu'une personne, alors j'ai réussi. »
+                        </p>
+                        <cite>— Akira Toriyama</cite>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 2 : APPORT À L'ANIMATION JAPONAISE -->
+        <section class="editorial-section section-band reveal" id="animation-impact">
+            <div class="section-header-row">
+                <div>
+                    <span class="chapter-num">02 · JAP ANIMATION</span>
+                    <h2 class="section-title" data-i18n="impact_title">Ce qu'il a apporté à l'animation japonaise</h2>
+                </div>
+                <p class="section-intro-right" data-i18n="impact_lead">
+                    Son découpage de manga ressemblait déjà à un storyboard d'animation. La Toei et toute une génération de réalisateurs ont bâti le langage moderne de l'anime sur ses planches.
+                </p>
+            </div>
+
+            <div class="impact-showcase manga-panel">
+                <div class="impact-showcase-media">
+                    <img src="assets/work-broly.jpg" alt="Affiche officielle Dragon Ball Super: Broly" loading="lazy">
+                </div>
+                <div class="impact-showcase-body">
+                    <span class="impact-badge" data-i18n="impact_badge">HÉRITAGE VISUEL</span>
+                    <h3 data-i18n="impact_banner_title">De la case papier à l'écran géant</h3>
+                    <p data-i18n="impact_banner_desc">
+                        Peu d'auteurs ont su transposer avec autant de naturel la tension d'une double page vers le grand écran. De <em>Dragon Ball Z</em> à <em>Battle of Gods</em> puis <em>Dragon Ball Super: Broly</em>, son sens du rythme, des angles impossibles et de la chorégraphie martiale continue de guider les plus grands animateurs japonais.
+                    </p>
+                </div>
+            </div>
+
+            <div class="impact-grid">
+                <article class="impact-card manga-panel">
+                    <span class="impact-index">01</span>
+                    <h3 data-i18n="imp1_title">La lisibilité absolue dans l'action</h3>
+                    <p data-i18n="imp1_desc">
+                        Toriyama maîtrisait les lignes de force et le placement de caméra comme un réalisateur. Même à pleine vitesse, l'œil comprend instantanément chaque coup, chaque esquive et chaque trajectoire.
+                    </p>
+                </article>
+
+                <article class="impact-card manga-panel">
+                    <span class="impact-index">02</span>
+                    <h3 data-i18n="imp2_title">Les codes du combat animé</h3>
+                    <p data-i18n="imp2_desc">
+                        Auras d'énergie, ondes de choc, silences avant l'impact et transformations : <em>Dragon Ball Z</em> a posé la grammaire visuelle reprise pendant quarante ans par tous les studios d'animation.
+                    </p>
+                </article>
+
+                <article class="impact-card manga-panel">
+                    <span class="impact-index">03</span>
+                    <h3 data-i18n="imp3_title">Des silhouettes reconnaissables entre mille</h3>
+                    <p data-i18n="imp3_desc">
+                        Un héros en kimono orange, des véhicules ronds ultra-détaillés, des monstres expressifs : son sens du character design a rendu ses personnages immédiatement lisibles à l'écran.
+                    </p>
+                </article>
+
+                <article class="impact-card manga-panel">
+                    <span class="impact-index">04</span>
+                    <h3 data-i18n="imp4_title">L'ouverture de l'anime au monde entier</h3>
+                    <p data-i18n="imp4_desc">
+                        Dans les années 90, <em>Dragon Ball</em> et <em>Dragon Ball GT</em> ont fait entrer l'animation japonaise dans les foyers du monde entier, inspirant directement les créateurs de <em>One Piece</em>, <em>Naruto</em> et <em>Bleach</em>.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 3 : ŒUVRES MAJEURES -->
+        <section class="editorial-section reveal" id="works">
+            <div class="section-header-row">
+                <div>
+                    <span class="chapter-num">03 · ŒUVRES</span>
+                    <h2 class="section-title" data-i18n="works_title">Ses créations emblématiques</h2>
+                </div>
+                <p class="section-intro-right" data-i18n="works_hint">
+                    Cliquez sur n'importe quelle œuvre pour ouvrir sa fiche détaillée, son histoire et son impact culturel.
+                </p>
+            </div>
+
+            <div class="works-grid">
+                <article class="work-card manga-panel" data-work="dragonball" tabindex="0" role="button" aria-haspopup="dialog">
+                    <div class="work-cover">
+                        <img src="assets/work-dragonball.png" alt="Couverture du tome 1 de Dragon Ball" loading="lazy">
+                    </div>
+                    <div class="work-body">
+                        <div class="work-top">
+                            <span class="work-year">1984 – 1995</span>
+                            <span class="work-type" data-i18n="work_type_manga">Manga & Anime</span>
+                        </div>
+                        <h3>Dragon Ball / Z / GT / Daima</h3>
+                        <p data-i18n="w1_desc">
+                            De la quête naïve des Dragon Balls aux combats cosmiques et aux transformations mythiques (du Super Saiyan au SSJ4 de GT), l'œuvre qui a défini le shōnen moderne.
+                        </p>
+                        <span class="work-more" data-i18n="work_more">Voir les détails →</span>
+                    </div>
+                </article>
+
+                <article class="work-card manga-panel" data-work="drslump" tabindex="0" role="button" aria-haspopup="dialog">
+                    <div class="work-cover">
+                        <img src="assets/work-drslump.jpg" alt="Couverture du tome 1 de Dr. Slump" loading="lazy">
+                    </div>
+                    <div class="work-body">
+                        <div class="work-top">
+                            <span class="work-year">1980 – 1984</span>
+                            <span class="work-type" data-i18n="work_type_manga">Manga & Anime</span>
+                        </div>
+                        <h3>Dr. Slump</h3>
+                        <p data-i18n="w2_desc">
+                            Une comédie culte portée par Arale Norimaki et le village Pingouin, où Toriyama libère son humour absurde et sa passion pour les inventions mécaniques.
+                        </p>
+                        <span class="work-more" data-i18n="work_more">Voir les détails →</span>
+                    </div>
+                </article>
+
+                <article class="work-card manga-panel" data-work="dragonquest" tabindex="0" role="button" aria-haspopup="dialog">
+                    <div class="work-cover">
+                        <img src="assets/work-dragonquest.jpg" alt="Jaquette Dragon Quest XI illustrée par Akira Toriyama" loading="lazy">
+                    </div>
+                    <div class="work-body">
+                        <div class="work-top">
+                            <span class="work-year">1986 – Présent</span>
+                            <span class="work-type" data-i18n="work_type_game">Jeu vidéo</span>
+                        </div>
+                        <h3>Dragon Quest</h3>
+                        <p data-i18n="w3_desc">
+                            Pendant près de quarante ans, il dessine les héros et monstres de la saga RPG nationale du Japon, dont le célèbre Slime bleu.
+                        </p>
+                        <span class="work-more" data-i18n="work_more">Voir les détails →</span>
+                    </div>
+                </article>
+
+                <article class="work-card manga-panel" data-work="chronotrigger" tabindex="0" role="button" aria-haspopup="dialog">
+                    <div class="work-cover">
+                        <img src="assets/work-chronotrigger.jpg" alt="Jaquette officielle de Chrono Trigger" loading="lazy">
+                    </div>
+                    <div class="work-body">
+                        <div class="work-top">
+                            <span class="work-year">1995</span>
+                            <span class="work-type" data-i18n="work_type_game">Jeu vidéo</span>
+                        </div>
+                        <h3>Chrono Trigger</h3>
+                        <p data-i18n="w4_desc">
+                            Chef-d'œuvre de Squaresoft dont il signe le character design et les illustrations clés aux côtés de Hironobu Sakaguchi et Yuji Horii.
+                        </p>
+                        <span class="work-more" data-i18n="work_more">Voir les détails →</span>
+                    </div>
+                </article>
+
+                <article class="work-card manga-panel" data-work="sandland" tabindex="0" role="button" aria-haspopup="dialog">
+                    <div class="work-cover">
+                        <img src="assets/work-sandland.jpg" alt="Couverture du tome 1 de Sand Land" loading="lazy">
+                    </div>
+                    <div class="work-body">
+                        <div class="work-top">
+                            <span class="work-year">2000 / 2024</span>
+                            <span class="work-type" data-i18n="work_type_manga">Manga & Anime</span>
+                        </div>
+                        <h3>Sand Land</h3>
+                        <p data-i18n="w5_desc">
+                            Une fable courte pleine d'esprit et de chars blindés dessinés à la main, adaptée en film et en série animée peu avant sa disparition.
+                        </p>
+                        <span class="work-more" data-i18n="work_more">Voir les détails →</span>
+                    </div>
+                </article>
+
+                <article class="work-card manga-panel" data-work="daima" tabindex="0" role="button" aria-haspopup="dialog">
+                    <div class="work-cover logo-contain">
+                        <img src="assets/work-daima.png" alt="Logo officiel de Dragon Ball Daima" loading="lazy">
+                    </div>
+                    <div class="work-body">
+                        <div class="work-top">
+                            <span class="work-year">2024</span>
+                            <span class="work-type" data-i18n="work_type_anime">Anime</span>
+                        </div>
+                        <h3>Dragon Ball Daima</h3>
+                        <p data-i18n="w6_desc">
+                            Son ultime cadeau aux fans : une histoire originale revenant à l'esprit d'aventure et de découverte de ses débuts.
+                        </p>
+                        <span class="work-more" data-i18n="work_more">Voir les détails →</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 4 : PARCOURS CHRONOLOGIQUE -->
+        <section class="editorial-section section-band reveal" id="timeline">
+            <div class="section-header-row">
+                <div>
+                    <span class="chapter-num">04 · PARCOURS</span>
+                    <h2 class="section-title" data-i18n="tl_title">Repères chronologiques</h2>
+                    <p class="tl-subtitle-hint" data-i18n="tl_hint">Cliquez sur une étape pour lire le récit complet et son contexte historique.</p>
+                </div>
+                <div class="timeline-filters" role="group" aria-label="Filtrer par période">
+                    <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">Tout</button>
+                    <button type="button" class="filter-btn" data-filter="manga" data-i18n="filter_manga">Manga</button>
+                    <button type="button" class="filter-btn" data-filter="games" data-i18n="filter_games">Animation & Jeux</button>
+                    <button type="button" class="filter-btn" data-filter="honors" data-i18n="filter_honors">Distinctions</button>
+                </div>
+            </div>
+
+            <div class="timeline-track" id="timelineTrack">
+                <article class="timeline-card manga-panel" data-category="manga" data-milestone="m1978" tabindex="0" role="button" aria-haspopup="dialog">
+                    <span class="tl-year">1978</span>
+                    <div class="tl-thumb">
+                        <img src="assets/tl-jump-1978.jpg" alt="Couverture historique de Weekly Shōnen Jump" loading="lazy">
+                    </div>
+                    <div class="tl-content">
+                        <div class="tl-meta-row">
+                            <span class="tl-badge" data-i18n="filter_manga">Manga</span>
+                            <span class="tl-more" data-i18n="work_more">Voir les détails →</span>
+                        </div>
+                        <h3 data-i18n="tl1_title">Débuts avec Wonder Island</h3>
+                        <p data-i18n="tl1_desc">Première publication dans le Weekly Shōnen Jump après avoir quitté son emploi de graphiste publicitaire à Nagoya.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-card manga-panel" data-category="manga" data-milestone="m1980" tabindex="0" role="button" aria-haspopup="dialog">
+                    <span class="tl-year">1980</span>
+                    <div class="tl-thumb">
+                        <img src="assets/work-drslump.jpg" alt="Couverture du tome 1 de Dr. Slump" loading="lazy">
+                    </div>
+                    <div class="tl-content">
+                        <div class="tl-meta-row">
+                            <span class="tl-badge" data-i18n="filter_manga">Manga</span>
+                            <span class="tl-more" data-i18n="work_more">Voir les détails →</span>
+                        </div>
+                        <h3 data-i18n="tl2_title">Triomphe de Dr. Slump</h3>
+                        <p data-i18n="tl2_desc">Succès immédiat de la série humoristique portée par Arale, récompensée par le Prix Shōgakukan en 1981.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-card manga-panel" data-category="manga" data-milestone="m1984" tabindex="0" role="button" aria-haspopup="dialog">
+                    <span class="tl-year">1984</span>
+                    <div class="tl-thumb">
+                        <img src="assets/work-dragonball.png" alt="Couverture du tome 1 de Dragon Ball" loading="lazy">
+                    </div>
+                    <div class="tl-content">
+                        <div class="tl-meta-row">
+                            <span class="tl-badge" data-i18n="filter_manga">Manga</span>
+                            <span class="tl-more" data-i18n="work_more">Voir les détails →</span>
+                        </div>
+                        <h3 data-i18n="tl3_title">Lancement de Dragon Ball</h3>
+                        <p data-i18n="tl3_desc">Son Goku entame la quête des sept boules de cristal. L'adaptation animée suit dès 1986 sur Fuji TV.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-card manga-panel" data-category="games" data-milestone="m1986" tabindex="0" role="button" aria-haspopup="dialog">
+                    <span class="tl-year">1986</span>
+                    <div class="tl-thumb">
+                        <img src="assets/tl-dq1-1986.jpg" alt="Jaquette originale de Dragon Quest (1986)" loading="lazy">
+                    </div>
+                    <div class="tl-content">
+                        <div class="tl-meta-row">
+                            <span class="tl-badge" data-i18n="filter_games">Animation & Jeux</span>
+                            <span class="tl-more" data-i18n="work_more">Voir les détails →</span>
+                        </div>
+                        <h3 data-i18n="tl4_title">Dragon Quest & Dragon Ball Z</h3>
+                        <p data-i18n="tl4_desc">Il crée l'identité visuelle de Dragon Quest tout en voyant son manga devenir un pilier de l'animation mondiale.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-card manga-panel" data-category="games" data-milestone="m1996" tabindex="0" role="button" aria-haspopup="dialog">
+                    <span class="tl-year">1996</span>
+                    <div class="tl-thumb logo-contain">
+                        <img src="assets/tl-gt-1996.png" alt="Logo officiel de Dragon Ball GT" loading="lazy">
+                    </div>
+                    <div class="tl-content">
+                        <div class="tl-meta-row">
+                            <span class="tl-badge" data-i18n="filter_games">Animation & Jeux</span>
+                            <span class="tl-more" data-i18n="work_more">Voir les détails →</span>
+                        </div>
+                        <h3 data-i18n="tl5_title">Dragon Ball GT & Super Saiyan 4</h3>
+                        <p data-i18n="tl5_desc">Bien qu'il n'ait pas écrit GT, il en dessine le logo et les designs initiaux, donnant naissance à l'iconique SSJ4.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-card manga-panel" data-category="honors" data-milestone="m2013" tabindex="0" role="button" aria-haspopup="dialog">
+                    <span class="tl-year">2013</span>
+                    <div class="tl-thumb">
+                        <img src="assets/tl-angouleme-2013.jpg" alt="Festival International de la Bande Dessinée d'Angoulême" loading="lazy">
+                    </div>
+                    <div class="tl-content">
+                        <div class="tl-meta-row">
+                            <span class="tl-badge" data-i18n="filter_honors">Distinctions</span>
+                            <span class="tl-more" data-i18n="work_more">Voir les détails →</span>
+                        </div>
+                        <h3 data-i18n="tl6_title">Prix spécial d'Angoulême & Arts et Lettres</h3>
+                        <p data-i18n="tl6_desc">Honoré au 40e Festival d'Angoulême (2013), puis nommé Chevalier des Arts et des Lettres en France (2019).</p>
+                    </div>
+                </article>
+
+                <article class="timeline-card manga-panel" data-category="manga" data-milestone="m2024" tabindex="0" role="button" aria-haspopup="dialog">
+                    <span class="tl-year">2024</span>
+                    <div class="tl-thumb">
+                        <img src="assets/tl-dbz-bog.png" alt="Affiche Dragon Ball Z : Battle of Gods" loading="lazy">
+                    </div>
+                    <div class="tl-content">
+                        <div class="tl-meta-row">
+                            <span class="tl-badge" data-i18n="filter_manga">Manga</span>
+                            <span class="tl-more" data-i18n="work_more">Voir les détails →</span>
+                        </div>
+                        <h3 data-i18n="tl7_title">1er mars 2024 — Adieu au maître</h3>
+                        <p data-i18n="tl7_desc">Le monde entier rend hommage à celui qui a appris à des millions d'enfants à rêver plus grand.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 5 : MESSAGES DE REMERCIEMENTS -->
+        <section class="editorial-section reveal" id="tributes">
+            <div class="section-header-row">
+                <div>
+                    <span class="chapter-num">05 · REMERCIEMENTS</span>
+                    <h2 class="section-title" data-i18n="trib_title">Messages de remerciements</h2>
+                </div>
+                <div class="candle-pill manga-panel">
+                    <button type="button" class="btn-candle" id="tributeCandleBtn">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M12 2c0 3-3 4.5-3 7.5a3 3 0 0 0 6 0C15 6.5 12 5 12 2z"></path>
+                            <rect x="9" y="13" width="6" height="8" rx="1"></rect>
+                        </svg>
+                        <span data-i18n="tribute_btn">Allumer une bougie</span>
+                    </button>
+                    <span class="candle-count" id="tributeCounter">1984</span>
+                </div>
+            </div>
+
+            <div class="tributes-layout">
+                <!-- Mur de messages -->
+                <div class="tributes-wall" id="tributesWall">
+                    <article class="tribute-note manga-panel">
+                        <p class="tribute-msg" data-i18n="msg_1">
+                            « Merci d'avoir rendu nos retours d'école inoubliables. Chaque mercredi devant la télé, c'était la fête grâce à Goku. »
+                        </p>
+                        <span class="tribute-author">— Un fan de la première heure</span>
+                    </article>
+
+                    <article class="tribute-note manga-panel">
+                        <p class="tribute-msg" data-i18n="msg_2">
+                            « Vous avez prouvé qu'avec du cœur, de l'humour et une plume, on pouvait unir des enfants de tous les pays. »
+                        </p>
+                        <span class="tribute-author">— Lecteur depuis 1994</span>
+                    </article>
+
+                    <article class="tribute-note manga-panel">
+                        <p class="tribute-msg" data-i18n="msg_3">
+                            « Le premier dessin que j'ai essayé de recopier dans mon cahier de brouillon était un Super Saiyan. Merci pour la vocation. »
+                        </p>
+                        <span class="tribute-author">— Dessinateur amateur</span>
+                    </article>
+                </div>
+
+                <!-- Formulaire pour ajouter son propre message -->
+                <form class="tribute-form manga-panel" id="tributeForm">
+                    <h3 data-i18n="form_title">Écrire votre message</h3>
+                    <div class="form-field">
+                        <label for="tributeAuthor" data-i18n="form_name_label">Votre nom ou pseudo</label>
+                        <input type="text" id="tributeAuthor" required maxlength="40" placeholder="Ex: @Moonligh226">
+                    </div>
+                    <div class="form-field">
+                        <label for="tributeMessage" data-i18n="form_msg_label">Votre remerciement</label>
+                        <textarea id="tributeMessage" rows="3" required maxlength="240" placeholder="Merci Sensei pour tout..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" data-i18n="form_submit">Publier l'hommage</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODALE DÉTAILS D'UNE ŒUVRE -->
+    <div class="work-modal-backdrop hidden" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="work-modal manga-panel">
+            <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Fermer la fenêtre">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-grid">
+                <div class="modal-media" id="modalMediaWrap">
+                    <img id="modalImg" src="" alt="">
+                </div>
+                <div class="modal-body">
+                    <div class="modal-meta">
+                        <span class="work-year" id="modalYear"></span>
+                        <span class="work-type" id="modalType"></span>
+                    </div>
+                    <h3 class="modal-title" id="modalTitle"></h3>
+                    <p class="modal-role" id="modalRole"></p>
+                    <p class="modal-synopsis" id="modalSynopsis"></p>
+                    <div class="modal-impact-box">
+                        <span class="modal-box-label" data-i18n="modal_impact_label">Impact & Anecdote</span>
+                        <p id="modalImpact"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LECTEUR AUDIO FLOTTANT : GOKU SSJ4 SAD OST -->
+    <aside class="ost-player manga-panel" id="ostPlayer" aria-label="Lecteur musical d'hommage">
+        <button type="button" class="ost-play-btn" id="ostPlayBtn" aria-label="Lire ou mettre en pause">
+            <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg class="icon-pause hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+        </button>
+
+        <div class="ost-info">
+            <span class="ost-title">Dragon Ball GT — SSJ4 Sad Theme</span>
+            <span class="ost-status" id="ostStatus" data-i18n="ost_paused">En pause · Cliquer pour écouter</span>
+        </div>
+
+        <div class="ost-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <button type="button" class="ost-mute-btn" id="ostMuteBtn" aria-label="Couper ou remettre le son" title="Couper le son">
+            <svg class="icon-vol-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="icon-vol-off hidden" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            </svg>
+        </button>
+    </aside>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-brand-row">
+                        <span class="brand-kanji" aria-hidden="true">鳥山明</span>
+                        <span class="brand-title">AKIRA TORIYAMA</span>
+                    </div>
+                    <p class="footer-desc" data-i18n="footer_desc">
+                        Page d'hommage réalisée dans le cadre du programme Oasis Infobyte (OIBSIP — Développement Web, Niveau 2 · Tâche 2).
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading" data-i18n="footer_nav">Chapitres</h4>
+                    <ul class="footer-links">
+                        <li><a href="#biography" data-i18n="nav_bio">Biographie</a></li>
+                        <li><a href="#animation-impact" data-i18n="nav_impact">Animation</a></li>
+                        <li><a href="#works" data-i18n="nav_works">Œuvres</a></li>
+                        <li><a href="#timeline" data-i18n="nav_timeline">Parcours</a></li>
+                        <li><a href="#tributes" data-i18n="nav_tributes">Remerciements</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading" data-i18n="footer_proj">Projet</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/Moonligh226/OIBSIP" target="_blank" rel="noopener noreferrer" data-i18n="footer_repo">Dépôt GitHub (OIBSIP)</a></li>
+                        <li><a href="https://github.com/Moonligh226" target="_blank" rel="noopener noreferrer" data-i18n="footer_profile">Profil @Moonligh226</a></li>
+                        <li><span class="footer-static" data-i18n="footer_program">Programme Oasis Infobyte</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">© 2026 @Moonligh226 — Oasis Infobyte Internship Program</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP + ScrollTrigger pour animations fluides au défilement -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
