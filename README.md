@@ -22,7 +22,7 @@ Repository containing all project submissions for the **Oasis Infobyte Internshi
 | [`WebDev-L1-TemperatureConverter/`](./WebDev-L1-TemperatureConverter/) | **Level 1 - Task 3:** ThermoCraft Pro Converter | HTML5, CSS3, Vanilla JS (Dark Mode, i18n) | ✅ Completed |
 | [`WebDev-L2-Calculator/`](./WebDev-L2-Calculator/) | **Level 2 - Task 1:** CALIBRE — Liquid Glass Calculator | HTML5, CSS3 Glassmorphism, Vanilla JS (i18n FR/EN, 3D Tilt, Web Audio API) | ✅ Completed |
 | [`WebDev-L2-TributePage/`](./WebDev-L2-TributePage/) | **Level 2 - Task 2:** Akira Toriyama — Tribute Page | HTML5, CSS3 Manga Editorial, Vanilla JS, GSAP ScrollTrigger (i18n FR/EN, Audio OST) | ✅ Completed |
-
+| [`WebDev-L2-TodoApp/`](./WebDev-L2-TodoApp/) | **Level 2 - Task 3:** QuestAdventure — Tactical Quest Manager | HTML5, CSS3, Vanilla JS, LocalStorage, Web Audio API | ✅ Completed |
 ---
 
 ## 🚀 How to Run the Projects

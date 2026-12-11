@@ -1,0 +1,60 @@
+/* ==========================================================================
+   NEXUS // OPS — MOTION & MICRO-INTERACTIONS
+   ========================================================================== */
+
+@keyframes questSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toastEnter {
+    from {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes rankUpGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 26px 4px rgba(168, 85, 247, 0.65);
+    }
+}
+
+.quest-card {
+    animation: questSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ops-toast {
+    animation: toastEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.operator-hud.rank-up-flash {
+    animation: rankUpGlow 0.9s ease 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quest-card,
+    .ops-toast,
+    .operator-hud.rank-up-flash {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
